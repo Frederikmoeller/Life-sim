@@ -25,6 +25,7 @@ InventoryManager="*uid://bw2uch33ajw8i"
 ItemDatabase="*uid://2f8a3mixrq1l"
 AudioManager="*uid://c4p7k2nijxhwm"
 UiManager="*uid://br0rxgak522kn"
+TimeManager="*uid://d3p0h5it3g88k"
 
 [display]
 

@@ -56,8 +56,8 @@ public partial class SokobanScene : GameScene
             GetTree().CreateTimer(1.0),
             Timer.SignalName.Timeout
         );
-
-        GameManager.Instance.ChangeScene(TargetScenePath, true, "FrontDoor");
+        TimeManager.Instance.AdvanceMinutes(60);
+        GameManager.Instance.ChangeScene(TargetScenePath, "FrontDoor");
     }
 
     public override void _ExitTree()

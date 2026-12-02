@@ -44,7 +44,6 @@ public partial class SceneTransition : Area2D, IInteractable
     {
 		GameManager.Instance.ChangeScene(
 			TargetScenePath,
-			AdvanceDayTime,
 			TargetSpawnPoint
 		);
     }

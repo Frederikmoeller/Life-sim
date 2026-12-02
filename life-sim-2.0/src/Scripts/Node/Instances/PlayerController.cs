@@ -24,7 +24,7 @@ public partial class PlayerController : CharacterBody2D
     public override void _Ready()
     {
         _animatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
-        if (GameManager.Instance.GetDayTime() == DayTime.Night)
+        if (TimeManager.Instance.CurrentPeriod == DayTime.Night)
         {
             PlayerLight.Visible = true;
         }

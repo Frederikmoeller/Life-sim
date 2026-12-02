@@ -1,17 +1,9 @@
 using Godot;
-using System.Text.Json;
 
 public enum GameMode
 {
     Exploration,
     Sokoban
-}
-public enum DayTime
-{
-    Morning,
-    Midday,
-    Evening,
-    Night
 }
 
 public partial class GameManager : Node
@@ -23,7 +15,6 @@ public partial class GameManager : Node
 
     public GameMode CurrentMode { get; private set; }
     public Level CurrentLevel { get; private set; }
-    public DayTime CurrentDayTime { get; private set; }
     public PlayerController CurrentPlayer { get; private set; }
 
     private PackedScene _playerScene;
@@ -47,6 +38,8 @@ public partial class GameManager : Node
         _playerScene = GD.Load<PackedScene>("res://src/Scenes/Player.tscn");
         _rng = new RandomNumberGenerator();
         ProcessMode = ProcessModeEnum.Always;
+
+        TimeManager.Instance.MorningStarted += OnMorningStarted;
     }
 
     public void StartGame()
@@ -92,18 +85,20 @@ public partial class GameManager : Node
         }
     }
 
-    public void ChangeScene(string scenePath, bool advanceDayTime = false, string spawnId = "", Vector2? position = null)
+    public void ChangeScene(string scenePath, string spawnId = "", Vector2? position = null)
     {
         _targetSpawnId = spawnId;
         _targetPosition = position;
 
-        if (advanceDayTime)
-            AdvanceDayTime();
-
-        CallDeferred(nameof(LoadSceneDeferred), scenePath);
+        CallDeferred(nameof(LoadScene), scenePath);
     }
 
-    private void LoadSceneDeferred(string scenePath)
+    private void OnMorningStarted(int day)
+    {
+        SaveGame(1);
+    }
+
+    private void LoadScene(string scenePath)
     {
         if (_currentScene != null && IsInstanceValid(_currentScene))
         {
@@ -192,7 +187,7 @@ public partial class GameManager : Node
 
         SaveData data = new()
         {
-            CurrentDayTime = GetDayTime(),
+            Time = TimeManager.Instance.GetSaveData(),
             ScenePath = _currentScene?.SceneFilePath ?? "",
             Player = CurrentPlayer.GetSaveData(),
             World = WorldStateManager.Instance?.GetSaveData() ?? new WorldData(),
@@ -209,48 +204,13 @@ public partial class GameManager : Node
         if(data == null)
             return;
 
+        TimeManager.Instance.Load(data.Time);
+
         WorldStateManager.Instance?.Load(data.World);
         InventoryManager.Instance?.Load(data.Inventory);
 
-        SetDayTime(data.CurrentDayTime);
-
-        ChangeScene(
-            data.ScenePath,
-            false,
-            position: new Vector2(
-                data.Player.PositionX,
-                data.Player.PositionY
-            )
-        );
+        ChangeScene(data.ScenePath,position: new Vector2(data.Player.PositionX, data.Player.PositionY));
     }
-
-    public void SetDayTime(DayTime newDayTime) 
-    {
-        CurrentDayTime = newDayTime;
-    }
-
-    public DayTime GetDayTime()
-    {
-        return CurrentDayTime;
-    }
-
-    public DayTime GetNextDayTime(DayTime time)
-    {
-        return time switch
-        {
-            DayTime.Morning => DayTime.Midday,
-            DayTime.Midday => DayTime.Evening,
-            DayTime.Evening => DayTime.Night,
-            DayTime.Night => DayTime.Morning,
-            _ => DayTime.Morning
-        };
-    }
-
-    public void AdvanceDayTime()
-    {
-        CurrentDayTime = GetNextDayTime(CurrentDayTime);
-    }
-
 
     private void SetupPlayerCamera(PlayerController player)
     {
@@ -271,6 +231,9 @@ public partial class GameManager : Node
 
     public override void _ExitTree()
     {
+        if (TimeManager.Instance != null)
+            TimeManager.Instance.MorningStarted -= OnMorningStarted;
+
         if (Instance == this)
             Instance = null;
     }

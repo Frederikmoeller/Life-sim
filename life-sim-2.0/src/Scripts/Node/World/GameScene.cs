@@ -19,7 +19,7 @@ public partial class GameScene : Node2D
     {
         GameManager.Instance.RegisterScene(this);
         GameManager.Instance.SetMode(Mode);
-        _currentDayTime = GameManager.Instance.GetDayTime();
+        _currentDayTime = TimeManager.Instance.CurrentPeriod;
 
         PointLights = Lights.GetChildren();
         
