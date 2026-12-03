@@ -3,8 +3,8 @@ using Godot;
 public partial class TimeManager : Node
 {
     // public variables
-    public int CurrentDay { get; private set; } = 1;
-    public int CurrentMinute { get; private set; } = _morningStart;
+    [Export] public int CurrentDay { get; private set; } = 1;
+    [Export] public int CurrentMinute { get; private set; } = _morningStart;
     public int CurrentHour => CurrentMinute / 60;
     public int CurrentMinuteOfHour => CurrentMinute % 60;
     public DayTime CurrentPeriod => GetPeriod(CurrentMinute);
@@ -160,10 +160,4 @@ public partial class TimeManager : Node
         return DayTime.Morning;
     }
     #endregion
-}
-
-public class TimeData
-{
-    public int CurrentDay { get; set; }
-    public int CurrentMinute { get; set; }
 }

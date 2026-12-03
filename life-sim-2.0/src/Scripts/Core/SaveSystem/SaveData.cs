@@ -10,6 +10,7 @@ public class SaveData
     public PlayerData Player { get; set; } = new();
     public WorldData World { get; set; } = new();
     public InventoryData Inventory { get; set; } = new();
+    public StatsData Stats { get; set; } = new();
 }
 
 public class PlayerData
@@ -42,4 +43,16 @@ public class InventoryData
 {
     public int Money { get; set; }
     public Dictionary<string, int> Items { get; set; } = new();
+}
+
+public class StatsData
+{
+    public float Libido { get; set; }
+    public float PersonalCorruption { get; set; }
+}
+
+public class TimeData
+{
+    public int CurrentDay { get; set; }
+    public int CurrentMinute { get; set; }
 }

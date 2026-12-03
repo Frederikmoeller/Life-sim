@@ -48,6 +48,7 @@ public partial class PlayerController : CharacterBody2D
             if (GameManager.Instance.CurrentMode == GameMode.Sokoban)
             {    
                 GameManager.Instance.Restart();
+                return;
             }
 
             GameManager.Instance.SaveGame(1);

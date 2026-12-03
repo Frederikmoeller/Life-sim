@@ -5,7 +5,7 @@ public partial class SceneTransition : Area2D, IInteractable
     [Export(PropertyHint.File, "*.tscn")] public string TargetScenePath;
     [Export] public string TargetSpawnPoint = "";
     [Export] public bool RequiresInteraction = false;
-	[Export] public bool AdvanceDayTime = false;
+    [Export] public bool TriggersSleep = false;
 
     private bool _transitioning;
 
@@ -42,9 +42,9 @@ public partial class SceneTransition : Area2D, IInteractable
 
     private void Transition()
     {
-		GameManager.Instance.ChangeScene(
-			TargetScenePath,
-			TargetSpawnPoint
-		);
+        if (TriggersSleep)
+            TimeManager.Instance.Sleep();
+
+		GameManager.Instance.ChangeScene(TargetScenePath, TargetSpawnPoint);
     }
 }

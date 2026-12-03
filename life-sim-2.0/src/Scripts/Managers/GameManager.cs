@@ -16,6 +16,7 @@ public partial class GameManager : Node
     public GameMode CurrentMode { get; private set; }
     public Level CurrentLevel { get; private set; }
     public PlayerController CurrentPlayer { get; private set; }
+    public bool CanSave => _currentScene != null && CurrentMode != GameMode.Sokoban && CurrentPlayer != null && IsInstanceValid(CurrentPlayer);
 
     private PackedScene _playerScene;
     private PackedScene _currentSceneScene;
@@ -182,11 +183,15 @@ public partial class GameManager : Node
 
     public void SaveGame(int slot)
     {
-        if (_currentScene == null)
-        return;
+        if (!CanSave)
+        {
+            GD.Print("Saving is unavailable right now.");
+            return;
+        }
 
         SaveData data = new()
         {
+            Stats = StatManager.Instance.CaptureState(),
             Time = TimeManager.Instance.GetSaveData(),
             ScenePath = _currentScene?.SceneFilePath ?? "",
             Player = CurrentPlayer.GetSaveData(),
@@ -205,6 +210,7 @@ public partial class GameManager : Node
             return;
 
         TimeManager.Instance.Load(data.Time);
+        StatManager.Instance.RestoreState(data.Stats);
 
         WorldStateManager.Instance?.Load(data.World);
         InventoryManager.Instance?.Load(data.Inventory);

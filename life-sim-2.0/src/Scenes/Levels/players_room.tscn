@@ -69,14 +69,14 @@ shadow_color = Color(0.015686275, 1, 1, 0.89411765)
 shadow_filter = 1
 texture = SubResource("GradientTexture2D_7amqg")
 
-[node name="SceneTransition" parent="." unique_id=937894946 instance=ExtResource("6_ruecy")]
+[node name="Door" parent="." unique_id=937894946 instance=ExtResource("6_ruecy")]
 position = Vector2(-77, 272)
 TargetScenePath = "uid://beql1qqyn41ok"
 TargetSpawnPoint = "PlayerRoom"
 
-[node name="SceneTransition2" parent="." unique_id=141446692 instance=ExtResource("6_ruecy")]
+[node name="Bed" parent="." unique_id=141446692 instance=ExtResource("6_ruecy")]
 position = Vector2(112, 239)
 TargetScenePath = "uid://desefy4ly2h2p"
 TargetSpawnPoint = "Bed"
 RequiresInteraction = true
-AdvanceDayTime = true
+TriggersSleep = true

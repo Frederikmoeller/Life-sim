@@ -30,9 +30,7 @@ public partial class InteractionDetector : Area2D
 
         GD.Print("Pressed nearby interactables");
 
-        _nearby[0].Interact(
-            GetParent<PlayerController>()
-        );
+        _nearby[0].Interact(GetParent<PlayerController>());
     }
 
 
