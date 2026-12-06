@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://kiwxrcy71xa2"]
+
+[ext_resource type="Script" uid="uid://bgcsnfawbqq5r" path="res://src/Scripts/Core/NPC/NPCManager.cs" id="1_jcy5r"]
+[ext_resource type="Script" uid="uid://jb3sf2m6hw18" path="res://src/Scripts/Core/NPC/NPCDefinition.cs" id="2_dfph2"]
+[ext_resource type="Resource" uid="uid://odn3hlgxqi47" path="res://src/Data/NPCs/Sister.tres" id="3_63jke"]
+
+[node name="NPCManager" type="Node" unique_id=1636442965]
+script = ExtResource("1_jcy5r")
+Definitions = Array[ExtResource("2_dfph2")]([ExtResource("3_63jke")])

@@ -10,7 +10,7 @@ public partial class MainGame : Node
     [Export] private Control DebugRoot;
     public override void _Ready()
     {
-        GameManager.Instance.SetSceneRoots(World, LevelRoot);
+        WorldManager.Instance.SetSceneRoots(World, LevelRoot);
         UIManager.Instance.SetRoots(HudRoot, PauseRoot, TransitionRoot, DebugRoot);
         UIManager.Instance.ShowMainMenu();
     }

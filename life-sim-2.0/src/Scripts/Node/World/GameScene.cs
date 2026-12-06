@@ -2,12 +2,15 @@ using Godot;
 
 public partial class GameScene : Node2D
 {
+    [Export] public Locations LocationId { get; set; } = Locations.City;
     [Export] public GameMode Mode;
 
     [Export] public TileMapLayer WorldTileMap;
 
     [Export] public NodePath SpawnPointsPath;
+    [Export] public NodePath NPCSpawnPointsPath { get; set; }
     [Export] public NodePath DefaultSpawnPoint;
+    [Export] public NodePath NPCContainerPath { get; set; }
 
     [Export] public Light2D WorldLight;
     [Export] private Node Lights;
@@ -17,8 +20,8 @@ public partial class GameScene : Node2D
 
     public override void _Ready()
     {
-        GameManager.Instance.RegisterScene(this);
-        GameManager.Instance.SetMode(Mode);
+        WorldManager.Instance.RegisterScene(this);
+        NPCManager.Instance?.OnSceneLoaded(this);
         _currentDayTime = TimeManager.Instance.CurrentPeriod;
 
         PointLights = Lights.GetChildren();
@@ -80,6 +83,25 @@ public partial class GameScene : Node2D
         return null;
     }
 
+    public SpawnPoint GetNPCSpawnPoint(string id)
+    {
+        if (NPCSpawnPointsPath == null || NPCSpawnPointsPath.IsEmpty)
+            return null;
+
+        Node spawnRoot = GetNodeOrNull<Node>(NPCSpawnPointsPath);
+
+        if (spawnRoot == null)
+            return null;
+
+        foreach (Node child in spawnRoot.GetChildren())
+        {
+            if (child is SpawnPoint spawn && spawn.Id == id)
+                return spawn;
+        }
+
+        return null;
+    }
+
     public string GetDefaultSpawnPointId()
     {
         if (DefaultSpawnPoint == null || DefaultSpawnPoint.IsEmpty)
@@ -93,13 +115,9 @@ public partial class GameScene : Node2D
     {
         Rect2 usedRect = WorldTileMap.GetUsedRect();
 
-        Vector2 tileSize =
-            WorldTileMap.TileSet.TileSize;
+        Vector2 tileSize = WorldTileMap.TileSet.TileSize;
 
 
-        return new Rect2(
-            usedRect.Position * tileSize,
-            usedRect.Size * tileSize
-        );
+        return new Rect2(usedRect.Position * tileSize, usedRect.Size * tileSize);
     }
 }

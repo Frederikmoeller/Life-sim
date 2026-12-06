@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NPCDefinition" format=3 uid="uid://cu28dii6ru6aa"]
+
+[ext_resource type="PackedScene" uid="uid://dh10l63iys864" path="res://src/Scenes/npc.tscn" id="1_qkdoy"]
+[ext_resource type="Script" uid="uid://xknti7j3ujg7" path="res://src/Scripts/Core/NPC/NPCScheduleEntry.cs" id="1_wbfch"]
+[ext_resource type="Script" uid="uid://jb3sf2m6hw18" path="res://src/Scripts/Core/NPC/NPCDefinition.cs" id="2_qkdoy"]
+
+[resource]
+script = ExtResource("2_qkdoy")
+Id = "ShopKeeper"
+DisplayName = "Shop Keeper"
+Gender = 1
+ActorScene = ExtResource("1_qkdoy")
+DefaultLocationId = 8
+OrdinaryConversationId = "sister_ordinary_01"
+metadata/_custom_type_script = "uid://jb3sf2m6hw18"

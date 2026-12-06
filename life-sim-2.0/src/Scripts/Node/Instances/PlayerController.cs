@@ -24,6 +24,7 @@ public partial class PlayerController : CharacterBody2D
     public override void _Ready()
     {
         _animatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+
         if (TimeManager.Instance.CurrentPeriod == DayTime.Night)
         {
             PlayerLight.Visible = true;
@@ -47,16 +48,16 @@ public partial class PlayerController : CharacterBody2D
         {
             if (GameManager.Instance.CurrentMode == GameMode.Sokoban)
             {    
-                GameManager.Instance.Restart();
+                MinigameManager.Instance.Restart();
                 return;
             }
 
-            GameManager.Instance.SaveGame(1);
+            SaveCoordinator.Instance.SaveGame(1);
         }
 
         if (@event.IsActionPressed("Load"))
         {
-            GameManager.Instance.LoadGame(1);
+            SaveCoordinator.Instance.LoadGame(1);
         }
     }
 
@@ -215,32 +216,22 @@ public partial class PlayerController : CharacterBody2D
 
     private async void MoveBox(Vector2I direction)
     {
-        Vector2I boxPosition =
-            _level.PlayerPosition + direction;
+        Vector2I boxPosition = _level.PlayerPosition + direction;
 
-
-        Box box =
-            _level.GetBox(boxPosition);
-
+        Box box = _level.GetBox(boxPosition);
 
         if(box == null)
             return;
 
-
-        Vector2I destination =
-            boxPosition + direction;
-
+        Vector2I destination = boxPosition + direction;
 
         _level.MoveBox(box,destination);
 
-
-        BoxController controller =
-            _boxControllers[box];
-
+        BoxController controller = _boxControllers[box];
 
         await controller.MoveTo(destination);
 
-        GameManager.Instance.CheckCompletion();
+        MinigameManager.Instance.CheckCompletion();
     }
 
 }

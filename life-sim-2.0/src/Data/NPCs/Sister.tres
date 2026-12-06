@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NPCDefinition" format=3 uid="uid://odn3hlgxqi47"]
+
+[ext_resource type="Script" uid="uid://xknti7j3ujg7" path="res://src/Scripts/Core/NPC/NPCScheduleEntry.cs" id="1_pdb3m"]
+[ext_resource type="PackedScene" uid="uid://dh10l63iys864" path="res://src/Scenes/npc.tscn" id="1_v3kp3"]
+[ext_resource type="Script" uid="uid://jb3sf2m6hw18" path="res://src/Scripts/Core/NPC/NPCDefinition.cs" id="2_v3kp3"]
+
+[resource]
+script = ExtResource("2_v3kp3")
+Id = "Sister"
+DisplayName = "Sister"
+Type = 0
+ActorScene = ExtResource("1_v3kp3")
+DefaultLocationId = 0
+DefaultSpawnPointId = "Kitchen"
+OrdinaryConversationId = "sister_ordinary_01"
+metadata/_custom_type_script = "uid://jb3sf2m6hw18"

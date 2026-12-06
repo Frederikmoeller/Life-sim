@@ -8,13 +8,18 @@ public partial class SokobanScene : GameScene
     public override void _Ready()
     {
         camera = GetNode<Camera2D>("Camera2D");
+
         SokobanGenerator generator = GetNode<SokobanGenerator>("SokobanGenerator");
 
-        GameManager.Instance.RegisterScene(this);
-        GameManager.Instance.RegisterGenerator(generator);
+        WorldManager.Instance.RegisterScene(this);
+
         GameManager.Instance.SetMode(GameMode.Sokoban);
-        GameManager.Instance.StartNewSokobanGame();
-        GameManager.Instance.LevelCompleted += OnLevelCompleted;
+
+        MinigameManager.Instance.RegisterGenerator(generator);
+        MinigameManager.Instance.StartNewSokobanGame();
+
+        MinigameManager.Instance.LevelCompleted += OnLevelCompleted;
+
         camera.Enabled = true;
         CenterCamera();
         FitCamera();
@@ -22,7 +27,7 @@ public partial class SokobanScene : GameScene
 
     private void CenterCamera()
     {
-        Level level = GameManager.Instance.CurrentLevel;
+        Level level = MinigameManager.Instance.CurrentLevel;
 
         Vector2 center = new Vector2(
             level.Width * 32 / 2f,
@@ -34,7 +39,7 @@ public partial class SokobanScene : GameScene
 
     private void FitCamera()
     {
-        Level level = GameManager.Instance.CurrentLevel;
+        Level level = MinigameManager.Instance.CurrentLevel;
 
         float boardWidth = level.Width * 32;
         float boardHeight = level.Height * 32;
@@ -46,22 +51,25 @@ public partial class SokobanScene : GameScene
             boardHeight
         );
 
-
         camera.Zoom = new Vector2(zoom, zoom);
     }
 
     private async void OnLevelCompleted()
     {
-        await ToSignal(
-            GetTree().CreateTimer(1.0),
-            Timer.SignalName.Timeout
-        );
+        await ToSignal(GetTree().CreateTimer(1.0), Timer.SignalName.Timeout);
+
         TimeManager.Instance.AdvanceMinutes(60);
-        GameManager.Instance.ChangeScene(TargetScenePath, "FrontDoor");
+        WorldManager.Instance.ChangeScene(TargetScenePath, "FrontDoor");
     }
 
     public override void _ExitTree()
     {
-        GameManager.Instance.LevelCompleted -= OnLevelCompleted;
+        if (MinigameManager.Instance != null)
+        {
+            MinigameManager.Instance.LevelCompleted -=
+                OnLevelCompleted;
+        }
+
+        MinigameManager.Instance?.ClearCurrentMinigame();
     }
 }

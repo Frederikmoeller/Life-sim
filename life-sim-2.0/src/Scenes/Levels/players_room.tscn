@@ -19,9 +19,12 @@ fill_from = Vector2(0.5, 0.5)
 [node name="PlayersRoom" type="Node2D" unique_id=217113446 node_paths=PackedStringArray("WorldTileMap", "WorldLight", "Lights")]
 y_sort_enabled = true
 script = ExtResource("1_7amqg")
+LocationId = 1
 WorldTileMap = NodePath("Background")
 SpawnPointsPath = NodePath("SpawnPoints")
+NPCSpawnPointsPath = NodePath("NPCSpawnPoints")
 DefaultSpawnPoint = NodePath("SpawnPoints/SpawnPoint")
+NPCContainerPath = NodePath("NPCContainer")
 WorldLight = NodePath("WorldLight")
 Lights = NodePath("Lights")
 
@@ -54,10 +57,7 @@ Id = "Entrance"
 position = Vector2(87, 245)
 Id = "Bed"
 
-[node name="WorldLight" type="DirectionalLight2D" parent="." unique_id=1649194098]
-blend_mode = 2
-range_z_min = 4
-range_z_max = 4
+[node name="NPCSpawnPoints" type="Node" parent="." unique_id=1153692674]
 
 [node name="Lights" type="Node" parent="." unique_id=1357701473]
 
@@ -80,3 +80,10 @@ TargetScenePath = "uid://desefy4ly2h2p"
 TargetSpawnPoint = "Bed"
 RequiresInteraction = true
 TriggersSleep = true
+
+[node name="NPCContainer" type="Node2D" parent="." unique_id=35851402]
+
+[node name="WorldLight" type="DirectionalLight2D" parent="." unique_id=1649194098]
+blend_mode = 2
+range_z_min = 4
+range_z_max = 4

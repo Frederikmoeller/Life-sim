@@ -1,6 +1,6 @@
 using Godot;
 
-public partial class SceneTransition : Area2D, IInteractable
+public partial class SceneTransition : Area2D, IInteractable, IInteractionPrompt
 {
     [Export(PropertyHint.File, "*.tscn")] public string TargetScenePath;
     [Export] public string TargetSpawnPoint = "";
@@ -13,6 +13,11 @@ public partial class SceneTransition : Area2D, IInteractable
     public override void _Ready()
     {
         BodyEntered += OnBodyEntered;
+    }
+
+    public string GetInteractionPrompt(PlayerController player)
+    {
+        return TriggersSleep ? "Sleep" : "Enter";
     }
 
 
@@ -45,6 +50,6 @@ public partial class SceneTransition : Area2D, IInteractable
         if (TriggersSleep)
             TimeManager.Instance.Sleep();
 
-		GameManager.Instance.ChangeScene(TargetScenePath, TargetSpawnPoint);
+		WorldManager.Instance.ChangeScene(TargetScenePath, TargetSpawnPoint);
     }
 }

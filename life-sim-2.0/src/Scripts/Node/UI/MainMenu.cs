@@ -37,7 +37,7 @@ public partial class MainMenu : Control
     private void OnContinuePressed()
     {
         UIManager.Instance.ClearHud();
-        GameManager.Instance.LoadGame(1);
+        SaveCoordinator.Instance.LoadGame(1);
     }
 
     private void OnStartGamePressed()

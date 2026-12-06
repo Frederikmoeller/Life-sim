@@ -11,6 +11,7 @@ public class SaveData
     public WorldData World { get; set; } = new();
     public InventoryData Inventory { get; set; } = new();
     public StatsData Stats { get; set; } = new();
+    public List<NPCData> NPCs { get; set; } = new();
 }
 
 public class PlayerData
@@ -55,4 +56,15 @@ public class TimeData
 {
     public int CurrentDay { get; set; }
     public int CurrentMinute { get; set; }
+}
+
+public class NPCData
+{
+    public string NpcId { get; set; } = "";
+    public Locations CurrentLocationId { get; set; } = Locations.Home;
+    public string CurrentScheduleEntryId { get; set; } = "";
+    public int RelationshipValue { get; set; }
+    public float Corruption { get; set; }
+    public List<string> CompletedConversations { get; set; } = new();
+    public List<string> StoryFlags { get; set; } = new();
 }

@@ -10,9 +10,12 @@
 [node name="BathRoom" type="Node2D" unique_id=217113446 node_paths=PackedStringArray("WorldTileMap", "WorldLight", "Lights")]
 y_sort_enabled = true
 script = ExtResource("1_aal0m")
+LocationId = 4
 WorldTileMap = NodePath("Background")
 SpawnPointsPath = NodePath("SpawnPoints")
+NPCSpawnPointsPath = NodePath("NPCSpawnPoints")
 DefaultSpawnPoint = NodePath("SpawnPoints/SpawnPoint")
+NPCContainerPath = NodePath("NPCContainer")
 WorldLight = NodePath("WorldLight")
 Lights = NodePath("Lights")
 
@@ -41,10 +44,7 @@ tile_set = ExtResource("4_3uxop")
 position = Vector2(-42, 272)
 Id = "Entrance"
 
-[node name="WorldLight" type="DirectionalLight2D" parent="." unique_id=1649194098]
-blend_mode = 2
-range_z_min = 4
-range_z_max = 4
+[node name="NPCSpawnPoints" type="Node" parent="." unique_id=388042225]
 
 [node name="Lights" type="Node" parent="." unique_id=1357701473]
 
@@ -52,3 +52,10 @@ range_z_max = 4
 position = Vector2(-77, 272)
 TargetScenePath = "uid://beql1qqyn41ok"
 TargetSpawnPoint = "Bathroom"
+
+[node name="NPCContainer" type="Node2D" parent="." unique_id=1584456591]
+
+[node name="WorldLight" type="DirectionalLight2D" parent="." unique_id=1649194098]
+blend_mode = 2
+range_z_min = 4
+range_z_max = 4

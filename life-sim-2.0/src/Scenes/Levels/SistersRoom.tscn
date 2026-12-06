@@ -21,9 +21,12 @@ fill_to = Vector2(1, 1.1)
 [node name="SistersRoom" type="Node2D" unique_id=217113446 node_paths=PackedStringArray("WorldTileMap", "WorldLight", "Lights")]
 y_sort_enabled = true
 script = ExtResource("1_eb2al")
+LocationId = 2
 WorldTileMap = NodePath("Background")
 SpawnPointsPath = NodePath("SpawnPoints")
+NPCSpawnPointsPath = NodePath("NPCContainer")
 DefaultSpawnPoint = NodePath("SpawnPoints/SpawnPoint")
+NPCContainerPath = NodePath("NPCContainer")
 WorldLight = NodePath("WorldLight")
 Lights = NodePath("Lights")
 
@@ -52,10 +55,7 @@ tile_set = ExtResource("4_qsyq5")
 position = Vector2(80, 330)
 Id = "Entrance"
 
-[node name="WorldLight" type="DirectionalLight2D" parent="." unique_id=1649194098]
-blend_mode = 2
-range_z_min = 4
-range_z_max = 4
+[node name="NPCSpawnPoints" type="Node" parent="." unique_id=1686142665]
 
 [node name="Lights" type="Node" parent="." unique_id=1357701473]
 
@@ -87,3 +87,10 @@ texture = SubResource("GradientTexture2D_exe5x")
 position = Vector2(80, 365)
 TargetScenePath = "uid://beql1qqyn41ok"
 TargetSpawnPoint = "SistersRoom"
+
+[node name="NPCContainer" type="Node2D" parent="." unique_id=232154962]
+
+[node name="WorldLight" type="DirectionalLight2D" parent="." unique_id=1649194098]
+blend_mode = 2
+range_z_min = 4
+range_z_max = 4

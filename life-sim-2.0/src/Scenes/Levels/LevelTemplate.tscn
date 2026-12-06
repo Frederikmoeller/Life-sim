@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://kl8hpovm7eab"]
+
+[ext_resource type="Script" uid="uid://b2pebnknck0as" path="res://src/Scripts/Node/World/GameScene.cs" id="1_exbd7"]
+
+[node name="LevelTemplate" type="Node2D" unique_id=1822373892 node_paths=PackedStringArray("WorldTileMap", "WorldLight", "Lights")]
+script = ExtResource("1_exbd7")
+WorldTileMap = NodePath("Background")
+SpawnPointsPath = NodePath("SpawnPoints")
+NPCSpawnPointsPath = NodePath("NPCSpawnPoints")
+NPCContainerPath = NodePath("NPCContainer")
+WorldLight = NodePath("DirectionalLight2D")
+Lights = NodePath("Lights")
+
+[node name="Background" type="TileMapLayer" parent="." unique_id=1900859602]
+
+[node name="Decoration" type="TileMapLayer" parent="." unique_id=405950252]
+
+[node name="SmallDecoration" type="TileMapLayer" parent="." unique_id=1004091469]
+
+[node name="NPCContainer" type="Node2D" parent="." unique_id=354278936]
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=861216988]
+
+[node name="Lights" type="Node" parent="." unique_id=799714919]
+
+[node name="SpawnPoints" type="Node" parent="." unique_id=1030611647]
+
+[node name="NPCSpawnPoints" type="Node" parent="." unique_id=1912968170]

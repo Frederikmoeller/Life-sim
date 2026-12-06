@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ConversationDefinition" format=3 uid="uid://cxxp8hweenqe8"]
+
+[ext_resource type="Script" uid="uid://cj282eby8bc6s" path="res://src/Scripts/Core/Dialogue/ConversationDefinition.cs" id="1_kxyk1"]
+
+[resource]
+script = ExtResource("1_kxyk1")
+Id = "sister_ordinary_01"
+timelinePath = "uid://bsmwesu8lem3u"
+metadata/_custom_type_script = "uid://cj282eby8bc6s"
