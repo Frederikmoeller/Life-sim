@@ -18,6 +18,12 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+NpcManager="*uid://kiwxrcy71xa2"
+SaveCoordinator="*uid://dfi7ubwh21280"
+MinigameManager="*uid://bjjtmphjhvn6e"
+PlayerManager="*uid://dc1f0cvgatq8t"
+Dialogic="*uid://ds2q0uclmolvu"
+WorldManager="*uid://n71uq12e34pe"
 StatManager="*uid://bslsl7uwa5kwk"
 SaveManager="*uid://dr8xgjni1jb77"
 WorldStateManager="*uid://curk66qvjlimw"
@@ -27,12 +33,13 @@ AudioManager="*uid://c4p7k2nijxhwm"
 UiManager="*uid://br0rxgak522kn"
 TimeManager="*uid://d3p0h5it3g88k"
 GameManager="*uid://byjamt2sqmyol"
-Dialogic="*uid://ds2q0uclmolvu"
 
 [dialogic]
 
 directories/dch_directory={}
-directories/dtl_directory={}
+directories/dtl_directory={
+"sister_ordinary_01": "res://src/Data/Conversations/Dialogic/sister_ordinary_01.dtl"
+}
 layout/style_directory={}
 glossary/default_case_sensitive=true
 layout/style_list=[]
