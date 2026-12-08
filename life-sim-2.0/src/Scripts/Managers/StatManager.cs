@@ -34,7 +34,13 @@ public partial class StatManager : Node
 	{
 		float previousValue = Libido;
 
-		_libido.ApplyStimulus(baseAmount);
+		float bonus = InventoryManager.Instance?.GetModifier(ItemModifierType.LibidoStimulusBonus) ?? 0f;
+
+		float multiplier = InventoryManager.Instance?.GetModifier(ItemModifierType.LibidoStimulusMultiplier) ?? 1f;
+
+		float finalAmount = (baseAmount + bonus) * multiplier;
+
+		_libido.ApplyStimulus(finalAmount);
 
 		EmitStatChanged(LibidoStat, previousValue, Libido, Libido - previousValue, sourceId);
 	}
@@ -43,7 +49,12 @@ public partial class StatManager : Node
 	{
 		float previousValue = Libido;
 
-		_libido.ApplySatisfaction(baseReduction);
+	    float multiplier = InventoryManager.Instance?.GetModifier(
+        ItemModifierType.SatisfactionMultiplier) ?? 1f;
+
+    	float finalAmount = baseReduction * multiplier;
+
+		_libido.ApplySatisfaction(finalAmount);
 
 		EmitStatChanged(LibidoStat, previousValue, Libido, Libido - previousValue, sourceId);
 	}
@@ -52,7 +63,15 @@ public partial class StatManager : Node
 	{
 		float previousValue = PersonalCorruption;
 
-		_corruption.ApplyGain(baseAmount);
+		float bonus = InventoryManager.Instance?.GetModifier(
+			ItemModifierType.CorruptionGainBonus) ?? 0f;
+
+		float multiplier = InventoryManager.Instance?.GetModifier(
+			ItemModifierType.CorruptionGainMultiplier) ?? 1f;
+
+		float finalAmount = (baseAmount + bonus) * multiplier;
+
+		_corruption.ApplyGain(finalAmount);
 
 		EmitStatChanged(PersonalCorruptionStat, previousValue, PersonalCorruption, PersonalCorruption - previousValue, sourceId);
 	}

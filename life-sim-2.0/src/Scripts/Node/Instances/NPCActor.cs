@@ -20,7 +20,7 @@ public partial class NPCActor : CharacterBody2D, IInteractable, IInteractionProm
 
     public void Interact(PlayerController player)
     {
-        GD.Print($"Talked to NPC: {Definition.DisplayName}");
+        GetNode("/root/Dialogic").Call("start", "res://src/Data/Conversations/Dialogic/sister_ordinary_01.dtl");
     }
 
     public string GetInteractionPrompt(PlayerController player)

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3 uid="uid://dckxl1hb0wqck"]
+
+[ext_resource type="Script" uid="uid://b1cr51pfdr00e" path="res://src/Scripts/Core/InventorySystem/ItemDefinition.cs" id="1_cyssk"]
+[ext_resource type="Script" uid="uid://6bch41qw6fjy" path="res://src/Scripts/Core/InventorySystem/ItemModifier.cs" id="1_pphvl"]
+
+[sub_resource type="Resource" id="Resource_blb7t"]
+script = ExtResource("1_pphvl")
+Value = 1.25
+metadata/_custom_type_script = "uid://6bch41qw6fjy"
+
+[resource]
+script = ExtResource("1_cyssk")
+Id = "EggVibrator"
+DisplayName = "Egg Vibrator"
+Description = "A small vibrator that fits neatly into a pussy or ass. Even though it's small it surprisingly has a lot of power."
+Slot = 3
+Modifiers = Array[ExtResource("1_pphvl")]([SubResource("Resource_blb7t")])
+Category = 1
+metadata/_custom_type_script = "uid://b1cr51pfdr00e"

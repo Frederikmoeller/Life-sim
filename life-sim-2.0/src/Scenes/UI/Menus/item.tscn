@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cjks35f5ath40"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1s85q"]
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Item" type="Control" unique_id=322496238]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=1362262557]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_1s85q")
+
+[node name="MarginContainer" type="MarginContainer" parent="Button" unique_id=2037202355]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Button/MarginContainer" unique_id=1268596420]
+layout_mode = 2
+
+[node name="ItemCount" type="Label" parent="." unique_id=1030069736]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 23.0
+offset_right = 44.0
+offset_bottom = 46.0
+text = "99"
+
+[node name="EquippedLabel" type="Label" parent="." unique_id=273436877]
+layout_mode = 1
+offset_left = 34.0
+offset_top = -7.0
+offset_right = 43.0
+offset_bottom = 16.0
+text = "E"

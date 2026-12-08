@@ -18,6 +18,11 @@ public partial class GameManager : Node
     {
         Instance = this;
         ProcessMode = ProcessModeEnum.Always;
+
+        InventoryManager.Instance.AddItem("EggVibrator");
+        InventoryManager.Instance.Equip("EggVibrator");
+
+        StatManager.Instance.ApplyStimulus(10f, "debug_test");
     }
 
     public void StartGame()

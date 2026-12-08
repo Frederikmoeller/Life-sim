@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bitiijnkxkqxn"]
+
+[ext_resource type="Script" uid="uid://2f8a3mixrq1l" path="res://src/Scripts/Core/InventorySystem/ItemDatabase.cs" id="1_lawi8"]
+[ext_resource type="Script" uid="uid://b1cr51pfdr00e" path="res://src/Scripts/Core/InventorySystem/ItemDefinition.cs" id="2_7nbt2"]
+[ext_resource type="Resource" uid="uid://dckxl1hb0wqck" path="res://src/Data/Items/EggVibrator.tres" id="3_lawi8"]
+
+[node name="ItemDatabase" type="Node" unique_id=1404454693]
+script = ExtResource("1_lawi8")
+Items = Array[ExtResource("2_7nbt2")]([ExtResource("3_lawi8")])

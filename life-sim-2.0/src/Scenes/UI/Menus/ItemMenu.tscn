@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://bia12uwg45qmw"]
+
+[ext_resource type="Script" uid="uid://c3cedriq2nufk" path="res://src/Scripts/Node/UI/ItemMenu.cs" id="1_5pod2"]
+[ext_resource type="PackedScene" uid="uid://cjks35f5ath40" path="res://src/Scenes/UI/Menus/item.tscn" id="1_llbyp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0evmt"]
+bg_color = Color(0, 0, 0, 0.39215687)
+
+[node name="ItemMenu" type="Control" unique_id=902229 node_paths=PackedStringArray("_allItemsGrid", "_keyItemsGrid", "_equipmentGrid", "_consumablesGrid")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5pod2")
+_allItemsGrid = NodePath("MarginContainer/TabContainer/All Items/Items")
+_keyItemsGrid = NodePath("MarginContainer/TabContainer/Key/Items")
+_equipmentGrid = NodePath("MarginContainer/TabContainer/Equipment/Items")
+_consumablesGrid = NodePath("MarginContainer/TabContainer/Consumeable/Items")
+_itemSlotScene = ExtResource("1_llbyp")
+
+[node name="Panel" type="Panel" parent="." unique_id=1444582631]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0evmt")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1484713374]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 38
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 38
+
+[node name="TabContainer" type="TabContainer" parent="MarginContainer" unique_id=1551465194]
+layout_mode = 2
+current_tab = 0
+
+[node name="All Items" type="MarginContainer" parent="MarginContainer/TabContainer" unique_id=1476492073]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+metadata/_tab_index = 0
+
+[node name="Items" type="GridContainer" parent="MarginContainer/TabContainer/All Items" unique_id=1995034765]
+layout_mode = 2
+theme_override_constants/h_separation = 48
+theme_override_constants/v_separation = 48
+columns = 11
+
+[node name="Key" type="MarginContainer" parent="MarginContainer/TabContainer" unique_id=752930187]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+metadata/_tab_index = 1
+
+[node name="Items" type="GridContainer" parent="MarginContainer/TabContainer/Key" unique_id=583665663]
+layout_mode = 2
+theme_override_constants/h_separation = 48
+theme_override_constants/v_separation = 48
+columns = 11
+
+[node name="Equipment" type="MarginContainer" parent="MarginContainer/TabContainer" unique_id=905397904]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+metadata/_tab_index = 2
+
+[node name="Items" type="GridContainer" parent="MarginContainer/TabContainer/Equipment" unique_id=176776145]
+layout_mode = 2
+theme_override_constants/h_separation = 48
+theme_override_constants/v_separation = 48
+columns = 11
+
+[node name="Consumeable" type="MarginContainer" parent="MarginContainer/TabContainer" unique_id=1060767635]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+metadata/_tab_index = 3
+
+[node name="Items" type="GridContainer" parent="MarginContainer/TabContainer/Consumeable" unique_id=793638195]
+layout_mode = 2
+theme_override_constants/h_separation = 48
+theme_override_constants/v_separation = 48
+columns = 11

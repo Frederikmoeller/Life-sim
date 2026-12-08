@@ -28,7 +28,7 @@ StatManager="*uid://bslsl7uwa5kwk"
 SaveManager="*uid://dr8xgjni1jb77"
 WorldStateManager="*uid://curk66qvjlimw"
 InventoryManager="*uid://bw2uch33ajw8i"
-ItemDatabase="*uid://2f8a3mixrq1l"
+ItemDatabase="*uid://bitiijnkxkqxn"
 AudioManager="*uid://c4p7k2nijxhwm"
 UiManager="*uid://br0rxgak522kn"
 TimeManager="*uid://d3p0h5it3g88k"
@@ -36,15 +36,23 @@ GameManager="*uid://byjamt2sqmyol"
 
 [dialogic]
 
-directories/dch_directory={}
+directories/dch_directory={
+"MainCharacter": "res://src/Data/Dialogic/MainCharacter.dch",
+"Sister": "res://src/Data/Dialogic/Sister.dch"
+}
 directories/dtl_directory={
 "sister_ordinary_01": "res://src/Data/Conversations/Dialogic/sister_ordinary_01.dtl"
 }
-layout/style_directory={}
+layout/style_directory={
+"": "res://Assets/Theme/DialogueTheme.tres",
+"DialogueTheme": "res://Assets/Theme/DialogueTheme.tres"
+}
 glossary/default_case_sensitive=true
-layout/style_list=[]
-layout/default_style="Default"
-variables={}
+layout/style_list=["res://Assets/Theme/DialogueTheme.tres"]
+layout/default_style="res://Assets/Theme/DialogueTheme.tres"
+variables={
+"Corruption": 0.0
+}
 text/letter_speed=0.01
 text/initial_text_reveal_skippable=true
 text/text_reveal_skip_delay=0.1
@@ -100,6 +108,10 @@ enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
 folder_colors={
 "res://src/Scripts/Debug/": "yellow"
 }
+
+[gui]
+
+theme/custom="uid://ltygnhqseh3u"
 
 [input]
 
