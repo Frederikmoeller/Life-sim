@@ -43,7 +43,9 @@ theme_override_constants/margin_bottom = 38
 
 [node name="TabContainer" type="TabContainer" parent="MarginContainer" unique_id=1551465194]
 layout_mode = 2
+tab_alignment = 1
 current_tab = 0
+drag_to_rearrange_enabled = true
 
 [node name="All Items" type="MarginContainer" parent="MarginContainer/TabContainer" unique_id=1476492073]
 layout_mode = 2

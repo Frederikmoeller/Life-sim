@@ -5,5 +5,4 @@
 [resource]
 script = ExtResource("1_kxyk1")
 Id = "sister_ordinary_01"
-timelinePath = "uid://bsmwesu8lem3u"
 metadata/_custom_type_script = "uid://cj282eby8bc6s"
