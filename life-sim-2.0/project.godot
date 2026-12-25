@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+EventManager="*uid://8eqvoqs4ph5m"
 NpcManager="*uid://kiwxrcy71xa2"
 SaveCoordinator="*uid://dfi7ubwh21280"
 MinigameManager="*uid://bjjtmphjhvn6e"

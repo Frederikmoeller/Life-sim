@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://8eqvoqs4ph5m"]
+
+[ext_resource type="Script" uid="uid://dimxm5amhu1iv" path="res://src/Scripts/Core/EventSystem/EventManager.cs" id="1_n0sf2"]
+
+[node name="EventManager" type="Node" unique_id=948423132]
+script = ExtResource("1_n0sf2")

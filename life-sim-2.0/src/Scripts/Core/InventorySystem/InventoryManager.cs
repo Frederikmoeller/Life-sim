@@ -10,7 +10,8 @@ public partial class InventoryManager : Node
 
     [Signal]
     public delegate void InventoryChangedEventHandler(string reason, string itemId);
-
+    [Signal]
+    public delegate void MoneyChangedEventHandler(int amount);
     [Signal]
     public delegate void EquipmentChangedEventHandler(string slot, string previousItemId, string newItemId);
 
@@ -32,6 +33,7 @@ public partial class InventoryManager : Node
     {
         if (amount > 0)
             _inventory.Money += amount;
+            EmitSignal(SignalName.MoneyChanged, amount);
     }
 
     public bool CanSpend(int amount)
