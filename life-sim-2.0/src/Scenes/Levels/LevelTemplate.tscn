@@ -26,3 +26,5 @@ Lights = NodePath("Lights")
 [node name="SpawnPoints" type="Node" parent="." unique_id=1030611647]
 
 [node name="NPCSpawnPoints" type="Node" parent="." unique_id=1912968170]
+
+[node name="Events" type="Node" parent="." unique_id=276578081]

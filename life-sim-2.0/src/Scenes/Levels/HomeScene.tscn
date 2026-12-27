@@ -6,6 +6,8 @@
 [ext_resource type="TileSet" uid="uid://ddpohx3liblux" path="res://Assets/Art/World/Props/Decor 16x16.tres" id="4_7a3wr"]
 [ext_resource type="PackedScene" uid="uid://df7toa670penl" path="res://src/Scenes/spawn_point.tscn" id="5_so1qg"]
 [ext_resource type="PackedScene" uid="uid://b6f7jgrtcu3sv" path="res://src/Scenes/scene_transition.tscn" id="6_vmjl7"]
+[ext_resource type="PackedScene" uid="uid://bpghbskdurieu" path="res://src/Scenes/UI/Exploration/EventTrigger.tscn" id="7_xyhn6"]
+[ext_resource type="Resource" uid="uid://bdirj7py0iqfc" path="res://src/Data/Events/TestingEvents.tres" id="8_7a3wr"]
 
 [sub_resource type="Gradient" id="Gradient_fcnha"]
 offsets = PackedFloat32Array(0, 0.7104247)
@@ -353,3 +355,16 @@ texture = SubResource("GradientTexture2D_sgnae")
 blend_mode = 2
 range_z_min = 4
 range_z_max = 4
+
+[node name="Events" type="Node" parent="." unique_id=148719574]
+
+[node name="EventTrigger" parent="Events" unique_id=1789567732 instance=ExtResource("7_xyhn6")]
+position = Vector2(176, 138)
+EventToStart = ExtResource("8_7a3wr")
+LocationId = "Kitchen"
+
+[node name="EventTrigger2" parent="Events" unique_id=1577285344 instance=ExtResource("7_xyhn6")]
+position = Vector2(136, 236)
+Mode = 1
+EventToStart = ExtResource("8_7a3wr")
+LocationId = "Kitchen"

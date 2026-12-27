@@ -12,21 +12,33 @@ public enum EventActionType
 [GlobalClass]
 public partial class EventAction : Resource
 {
-    [Export] public string ActionId { get; set; } = "";
+    [Export]
+    public EventActionType Type { get; set; } = EventActionType.PlayDialogue;
 
-    [Export] public EventActionType Type { get; set; } = EventActionType.PlayDialogue;
+    // Used by PlayDialogue. Pick a .dtl file in the Inspector.
+    [Export(PropertyHint.File, "*.dtl")]
+    public string DialogueTimelinePath { get; set; } = "";
 
-    // Actions with the same group index are started together.
-    [Export] public int GroupIndex { get; set; } = 0;
+    // Used by StartMinigame.
+    [Export]
+    public string MinigameId { get; set; } = "";
 
-    // A blocking action must report completion before the next group starts.
-    [Export] public bool BlocksNextGroup { get; set; } = true;
+    // Used by WaitForLocation.
+    [Export]
+    public string LocationId { get; set; } = "";
 
-    // Timeline ID, minigame ID, location ID, or story-flag key depending on type
-    [Export] public string TargetId { get; set; } = "";
+    // Used by SetStoryFlag and SetStoryFlagForChoice.
+    [Export]
+    public string StoryFlagId { get; set; } = "";
 
-    // Used as the story-flag value for SetStoryFlag.
-    [Export] public bool FlagValue { get; set; } = true;
+    [Export]
+    public bool StoryFlagValue { get; set; } = true;
 
-    [Export] public string RequiredChoiceId { get; set; } = "";
+    // Used by SetStoryFlagForChoice.
+    [Export]
+    public string RequiredChoiceId { get; set; } = "";
+
+    // If true, the event waits for this action to report completion.
+    [Export]
+    public bool WaitForCompletion { get; set; } = true;
 }

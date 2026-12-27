@@ -18,6 +18,7 @@ public partial class WorldStateManager : Node
     public void SetFlag(string key, bool value)
     {
         _world.Flags[key] = value;
+        GD.Print("Set flag");
     }
 
 

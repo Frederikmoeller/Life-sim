@@ -26,7 +26,6 @@ public partial class SceneTransition : Area2D, IInteractable, IInteractionPrompt
         if (body is not PlayerController player)
             return;
 
-
         if (!RequiresInteraction)
         {
             Interact(player);

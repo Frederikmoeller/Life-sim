@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3 uid="uid://bdirj7py0iqfc"]
+
+[ext_resource type="Script" uid="uid://cma3gwe54tlmw" path="res://src/Scripts/Core/EventSystem/EventStep.cs" id="1_ktf6c"]
+[ext_resource type="Script" uid="uid://cah6l3gon26sm" path="res://src/Scripts/Core/EventSystem/EventAction.cs" id="2_lcchv"]
+[ext_resource type="Script" uid="uid://ddscu052f2cep" path="res://src/Scripts/Core/EventSystem/EventDefinition.cs" id="2_lp838"]
+
+[sub_resource type="Resource" id="Resource_d1d6t"]
+script = ExtResource("2_lcchv")
+DialogueTimelinePath = "uid://bsmwesu8lem3u"
+LocationId = "Kitchen"
+metadata/_custom_type_script = "uid://cah6l3gon26sm"
+
+[sub_resource type="Resource" id="Resource_lp838"]
+script = ExtResource("2_lcchv")
+Type = 3
+StoryFlagId = "TalkedWithSister"
+metadata/_custom_type_script = "uid://cah6l3gon26sm"
+
+[sub_resource type="Resource" id="Resource_exbd7"]
+script = ExtResource("1_ktf6c")
+DisplayName = "TalkWithSister"
+Actions = Array[ExtResource("2_lcchv")]([SubResource("Resource_d1d6t"), SubResource("Resource_lp838")])
+metadata/_custom_type_script = "uid://cma3gwe54tlmw"
+
+[sub_resource type="Resource" id="Resource_vid2w"]
+script = ExtResource("2_lcchv")
+Type = 1
+MinigameId = "Sokoban"
+metadata/_custom_type_script = "uid://cah6l3gon26sm"
+
+[sub_resource type="Resource" id="Resource_6pbls"]
+script = ExtResource("1_ktf6c")
+DisplayName = "MiniGame"
+Actions = Array[ExtResource("2_lcchv")]([SubResource("Resource_vid2w")])
+metadata/_custom_type_script = "uid://cma3gwe54tlmw"
+
+[resource]
+script = ExtResource("2_lp838")
+EventId = "Testing"
+Steps = Array[ExtResource("1_ktf6c")]([SubResource("Resource_exbd7"), SubResource("Resource_6pbls")])
+metadata/_custom_type_script = "uid://ddscu052f2cep"

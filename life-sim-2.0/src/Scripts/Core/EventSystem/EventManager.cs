@@ -104,6 +104,41 @@ public partial class EventManager : Node
         return true;
     }
 
+    public bool StartEvent(EventDefinition definition)
+    {
+        if (definition == null)
+        {
+            GD.PushError("Cannot start a null event definition.");
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(definition.EventId))
+        {
+            GD.PushError("Cannot start an event with an empty EventId.");
+            return false;
+        }
+
+        if (!_definitions.ContainsKey(definition.EventId))
+        {
+            _definitions.Add(definition.EventId, definition);
+
+            // An explicit call to StartEvent is itself the activation request.
+            _states.Add(definition.EventId, new EventRuntimeState(definition.EventId, EventLifecycleState.Available));
+
+            EmitSignal(SignalName.EventAvailable, definition.EventId);
+        }
+        else if (_states.TryGetValue(definition.EventId, out EventRuntimeState state) && state.State == EventLifecycleState.Unavailable)
+        {
+            // For this initial implementation, an explicit trigger is allowed
+            // to make the event available. Add condition checks before this
+            // transition when you implement event availability rules.
+            state.State = EventLifecycleState.Available;
+            EmitSignal(SignalName.EventAvailable, definition.EventId);
+        }
+
+        return StartEvent(definition.EventId);
+    }
+
     /// <summary>
     /// Advances the active event after the current step has finished.
     /// The listener responsible for a step should call this when it is done.

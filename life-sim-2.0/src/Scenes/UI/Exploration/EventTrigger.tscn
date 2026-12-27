@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bpghbskdurieu"]
+
+[ext_resource type="Script" uid="uid://sxtflwj0vsww" path="res://src/Scripts/Core/EventSystem/EventLocationTrigger.cs" id="1_6pbls"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vid2w"]
+
+[node name="EventTrigger" type="Area2D" unique_id=1789567732]
+collision_mask = 2
+script = ExtResource("1_6pbls")
+Mode = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1570261169]
+scale = Vector2(1.6, 1.6)
+shape = SubResource("RectangleShape2D_vid2w")

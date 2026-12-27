@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://8eqvoqs4ph5m"]
 
 [ext_resource type="Script" uid="uid://dimxm5amhu1iv" path="res://src/Scripts/Core/EventSystem/EventManager.cs" id="1_n0sf2"]
+[ext_resource type="Script" uid="uid://ddscu052f2cep" path="res://src/Scripts/Core/EventSystem/EventDefinition.cs" id="2_c5u7h"]
 [ext_resource type="Script" uid="uid://g7nt08wetyrn" path="res://src/Scripts/Core/EventSystem/DialogicEventBridge.cs" id="2_h033e"]
 [ext_resource type="Script" uid="uid://bc4i57g15tvqb" path="res://src/Scripts/Core/EventSystem/EventSequenceRunner.cs" id="3_441vr"]
+[ext_resource type="Resource" uid="uid://bdirj7py0iqfc" path="res://src/Data/Events/TestingEvents.tres" id="3_mx40a"]
 
 [node name="EventManager" type="Node" unique_id=948423132 node_paths=PackedStringArray("EventSequenceRunner")]
 script = ExtResource("1_n0sf2")
+Definitions = Array[ExtResource("2_c5u7h")]([ExtResource("3_mx40a")])
 EventSequenceRunner = NodePath("EventSequenceRunner")
 
 [node name="DialogicEventBridge" type="Node" parent="." unique_id=357027147]

@@ -18,12 +18,12 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
 EventManager="*uid://8eqvoqs4ph5m"
 NpcManager="*uid://kiwxrcy71xa2"
 SaveCoordinator="*uid://dfi7ubwh21280"
 MinigameManager="*uid://bjjtmphjhvn6e"
 PlayerManager="*uid://dc1f0cvgatq8t"
-Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
 WorldManager="*uid://n71uq12e34pe"
 StatManager="*uid://bslsl7uwa5kwk"
 SaveManager="*uid://dr8xgjni1jb77"
@@ -52,6 +52,9 @@ glossary/default_case_sensitive=true
 layout/style_list=["res://Assets/Theme/DialogueTheme.tres"]
 layout/default_style="res://Assets/Theme/DialogueTheme.tres"
 variables={
+"Characters": {
+"Sister": ""
+},
 "Corruption": 0.0
 }
 text/letter_speed=0.01
@@ -86,6 +89,7 @@ audio/channel_defaults={
 "volume": 0.0
 }
 }
+glossary/glossary_files=[]
 
 [display]
 

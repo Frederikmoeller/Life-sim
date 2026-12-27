@@ -5,9 +5,11 @@ using System.Linq;
 
 public partial class EventSequenceRunner : Node
 {
-    [Signal] public delegate void minigameRequestedEventHandler(string eventId, string ActionId, string minigameId);
+    public static EventSequenceRunner Instance { get; private set; }
 
-    [Signal] public delegate void LocationWaitRequestedEventHandler(string eventId, string actionId, string locationId);
+    [Signal] public delegate void minigameRequestedEventHandler(string eventId, int stepIndex, int actionIndex, string minigameId);
+
+    [Signal] public delegate void LocationWaitRequestedEventHandler(string eventId, int stepIndex, string actionIndex, string locationId);
 
     private EventManager _eventManager;
     private DialogicEventBridge _dialogicBridge;
@@ -15,17 +17,15 @@ public partial class EventSequenceRunner : Node
     private string _activeEventId = "";
     private int _activeStepIndex = -1;
     private EventStep _activeStep;
+    private readonly HashSet<int> _pendingBlockingActions = new();
+    private readonly Dictionary<int, string> _pendingLocationActions = new();
 
-    private readonly List<int> _groupIndices = new();
-    private readonly HashSet<string> _pendingBlockingActions = new();
-    private readonly Dictionary<string, EventAction> _pendingLocationActions = new();
-
-    private int _currentGroupPosition;
-    private string _dialogueActionId = "";
-    private bool _launchingGroup;
+    private int _dialogueActionIndex = -1;
+    private bool _startingStep;
 
     public override void _Ready()
     {
+        Instance = this;
         CallDeferred(nameof(ConnectManagers));
     }
 
@@ -57,8 +57,7 @@ public partial class EventSequenceRunner : Node
     {
         if (_activeEventId != "")
         {
-            GD.PushError(
-                $"Cannot run event '{eventId}' while event '{_activeEventId}' is already being executed.");
+            GD.PushError($"Cannot run event '{eventId}' while event '{_activeEventId}' is already being executed.");
             return;
         }
 
@@ -74,82 +73,87 @@ public partial class EventSequenceRunner : Node
 
         _pendingBlockingActions.Clear();
         _pendingLocationActions.Clear();
-        _dialogueActionId = "";
+        _dialogueActionIndex = -1;
 
-        _groupIndices.Clear();
-
-        foreach (EventAction action in step.Actions)
+        for (int actionIndex = 0; actionIndex < step.Actions.Count; actionIndex++)
         {
+            EventAction action = step.Actions[actionIndex];
+
+
             if (action == null)
                 continue;
-            
-            if (!_groupIndices.Contains(action.GroupIndex))
-                _groupIndices.Add(action.GroupIndex);
+
+            // Choice flag actions are listeners for a choice, not work that
+            // blocks the step. The dialogue action itself usually blocks it.
+            bool blocksStep = action.WaitForCompletion && action.Type != EventActionType.SetStoryFlagForChoice;
+
+            if (blocksStep)
+                _pendingBlockingActions.Add(actionIndex);
         }
 
-        _groupIndices.Sort();
-        _currentGroupPosition = 0;
+        _startingStep = true;
 
-        if (_groupIndices.Count == 0)
+        for (int actionIndex = 0; actionIndex < step.Actions.Count; actionIndex++)
         {
-            FinishStep();
-            return;
-        }
+            EventAction action = step.Actions[actionIndex];
 
-        StartCurrentGroup();
-    }
-
-    private void StartCurrentGroup()
-    {
-        if (_activeEventId == "" || _activeStep == null)
-            return;
-        
-        if (_currentGroupPosition >= _groupIndices.Count)
-        {
-            FinishStep();
-            return;
-        }
-
-        int groupIndex = _groupIndices[_currentGroupPosition];
-
-        _launchingGroup = true;
-
-        foreach (EventAction action in _activeStep.Actions)
-        {
-            if (action == null || action.GroupIndex != groupIndex)
-                continue;
-            
-            if (string.IsNullOrWhiteSpace(action.ActionId))
+            if (action == null)
             {
-                GD.PushError($"Event '{_activeEventId}', step '{_activeStep.StepId}' has an action with an empty ActionId.");
+                _pendingBlockingActions.Remove(actionIndex);
                 continue;
             }
 
-            if (action.BlocksNextGroup)
-                _pendingBlockingActions.Add(action.ActionId);
-            
-            StartAction(action);
+            StartAction(actionIndex, action);
         }
 
-        _launchingGroup = false;
-        TryFinishCurrentGroup();
+        _startingStep = false;
+        TryFinishStep();
     }
 
-    private void StartAction(EventAction action)
+    private void StartAction(int actionIndex, EventAction action)
     {
         switch (action.Type)
         {
             case EventActionType.PlayDialogue:
-                StartDialogue(action);
+                StartDialogue(actionIndex, action);
                 break;
             
             case EventActionType.StartMinigame:
-                EmitSignal(SignalName.minigameRequested, _activeEventId, action.ActionId, action.TargetId);
+                if (string.IsNullOrWhiteSpace(action.MinigameId))
+                {
+                    GD.PushError($"Event '{_activeEventId}' step {_activeStepIndex}, action {actionIndex}: MinigameId is empty.");
+                    CompleteAction(_activeEventId, _activeStepIndex, actionIndex);
+                    return;
+                }
+                EmitSignal(SignalName.minigameRequested, _activeEventId, _activeStepIndex, actionIndex, action.MinigameId);
+                if (!action.WaitForCompletion)
+                    CompleteAction(_activeEventId, _activeStepIndex, actionIndex);
+                break;
+
+            case EventActionType.WaitForLocation:
+                if (string.IsNullOrWhiteSpace(action.LocationId))
+                {
+                    GD.PushError(
+                        $"Event '{_activeEventId}' step {_activeStepIndex}, "
+                        + $"action {actionIndex}: LocationId is empty."
+                    );
+                    CompleteAction(_activeEventId, _activeStepIndex, actionIndex);
+                    return;
+                }
+
+                _pendingLocationActions[actionIndex] = action.LocationId;
+                
+                EmitSignal(SignalName.LocationWaitRequested, _activeEventId, _activeStepIndex, actionIndex, action.LocationId);
+                
+                if (!action.WaitForCompletion)
+                    CompleteAction(_activeEventId, _activeStepIndex, actionIndex);
                 break;
             
             case EventActionType.SetStoryFlag:
                 SetStoryFlag(action);
-                CompleteAction(action.ActionId);
+                
+                if (action.WaitForCompletion)
+                    CompleteAction(_activeEventId, _activeStepIndex, actionIndex);
                 break;
             
             case EventActionType.SetStoryFlagForChoice:
@@ -159,48 +163,67 @@ public partial class EventSequenceRunner : Node
             
             default:
                 GD.PushError($"Unsupported event action type '{action.Type}'.");
-                CompleteAction(action.ActionId);
+                CompleteAction(_activeEventId, _activeStepIndex, actionIndex);
                 break;
         }
     }
 
-    private void StartDialogue(EventAction action)
+    private void StartDialogue(int actionIndex, EventAction action)
     {
+        if (string.IsNullOrWhiteSpace(action.DialogueTimelinePath))
+        {
+            GD.PushError($"Event '{_activeEventId}' step {_activeStepIndex}, action {actionIndex}: DialogueTimelinePath is empty.");
+            CompleteAction(_activeEventId, _activeStepIndex, actionIndex);
+            return;
+        }
+
         if (_dialogicBridge == null)
         {
-            GD.PushError("Cannot start event dialogue: DialogicEventBridge is Unavailable.");
-            CompleteAction(action.ActionId);
+            GD.PushError("Cannot start dialogue: DialogicEventBridge is unavailable.");
+            CompleteAction(_activeEventId, _activeStepIndex, actionIndex);
             return;
         }
 
-        if (_dialogueActionId != "")
+        if (_dialogueActionIndex != -1)
         {
-            GD.PushError("An event step attempoted to start multiple Dialogic timelines at the same time. Dialogic only supports one active timeline.");
-            CompleteAction(action.ActionId);
+            GD.PushError("A step tried to start multiple Dialogic timelines. Dialogic supports one active timeline at a time; put the timelines in separate steps.");
+            CompleteAction(_activeEventId, _activeStepIndex, actionIndex);
             return;
         }
 
-        _dialogueActionId = action.ActionId;
-        
-        bool started = _dialogicBridge.PlayTimeline(_activeEventId, action.TargetId);
+        _dialogueActionIndex = actionIndex;
+
+        bool started = _dialogicBridge.PlayTimeline(_activeEventId, action.DialogueTimelinePath);
 
         if (!started)
         {
-            _dialogueActionId = "";
-            CompleteAction(action.ActionId);
+            _dialogueActionIndex = -1;
+            CompleteAction(_activeEventId, _activeStepIndex, actionIndex);
+            return;
+        }
+
+        if (!action.WaitForCompletion)
+        {
+            _dialogueActionIndex = -1;
+            CompleteAction(_activeEventId, _activeStepIndex, actionIndex);
         }
     }
     
     private void SetStoryFlag(EventAction action)
     {
-        if (WorldStateManager.Instance == null)
+        if (string.IsNullOrWhiteSpace(action.StoryFlagId))
         {
-            GD.PushError(
-                $"Cannot set story flag '{action.TargetId}': WorldStateManager is unavailable.");
+            GD.PushError("A story-flag action has an empty StoryFlagId.");
             return;
         }
 
-        WorldStateManager.Instance.SetFlag(action.TargetId, action.FlagValue);
+        if (WorldStateManager.Instance == null)
+        {
+            GD.PushError($"Cannot set story flag: WorldStateManager is unavailable.");
+            return;
+        }
+
+        WorldStateManager.Instance.SetFlag(action.StoryFlagId, action.StoryFlagValue);
     }
 
     private void OnChoiceIdSelected(string eventId, string choiceId)
@@ -219,33 +242,28 @@ public partial class EventSequenceRunner : Node
 
     private void OnTimelineFinished(string eventId)
     {
-        if (eventId != _activeEventId || _dialogueActionId == "")
+        if (eventId != _activeEventId || _dialogueActionIndex < 0)
             return;
         
-        string completedActionId = _dialogueActionId;
-        _dialogueActionId = "";
+        int actionIndex = _dialogueActionIndex;
+        _dialogueActionIndex = -1;
 
-        CompleteAction(completedActionId);
+        CompleteAction(eventId, _activeStepIndex, actionIndex);
     }
 
     /// <summary>
     /// Call this when a requested minigame has finished.
     /// </summary>
-    public void CompleteAction(string eventId, string actionId)
+    public void CompleteAction(string eventId, int stepIndex, int actionIndex)
     {
-        if (eventId != _activeEventId)
+        if (eventId != _activeEventId || stepIndex != _activeStepIndex)
             return;
         
-        CompleteAction(actionId);
-    }
+        _pendingLocationActions.Remove(actionIndex);
+        _pendingBlockingActions.Remove(actionIndex);
 
-    private void CompleteAction(string actionId)
-    {
-        _pendingLocationActions.Remove(actionId);
-        _pendingBlockingActions.Remove(actionId);
-
-        if (!_launchingGroup)
-            TryFinishCurrentGroup();
+        if (!_startingStep)
+            TryFinishStep();
     }
 
     /// <summary>
@@ -256,42 +274,35 @@ public partial class EventSequenceRunner : Node
         if (string.IsNullOrWhiteSpace(locationId))
             return;
         
-        List<string> completedActions = new();
+        List<int> completedActionIndexes = new();
 
-        foreach (KeyValuePair<string, EventAction> pair in _pendingLocationActions)
+        foreach (KeyValuePair<int, string> pair in _pendingLocationActions)
         {
-            if (pair.Value.TargetId == locationId)
-                completedActions.Add(pair.Key);
+            if (pair.Value == locationId)
+                completedActionIndexes.Add(pair.Key);
         }
 
-        foreach (string actionId in completedActions)
-            CompleteAction(actionId);
+        foreach (int actionIndex in completedActionIndexes)
+            CompleteAction(_activeEventId, _activeStepIndex, actionIndex);
     }
 
-    private void TryFinishCurrentGroup()
+    private void TryFinishStep()
     {
-        if (_launchingGroup || _activeEventId == "")
+        if (_startingStep || _activeEventId == "")
             return;
         
         if (_pendingBlockingActions.Count > 0)
             return;
         
-        _currentGroupPosition++;
-        StartCurrentGroup();
-    }
-
-    private void FinishStep()
-    {
         string completedEventId = _activeEventId;
-
+        
         _activeEventId = "";
         _activeStepIndex = -1;
         _activeStep = null;
 
-        _pendingBlockingActions.Clear();
         _pendingLocationActions.Clear();
-        _groupIndices.Clear();
-        _dialogueActionId = "";
+        _pendingBlockingActions.Clear();
+        _dialogueActionIndex = -1;
 
         _eventManager.AdvanceEvent(completedEventId);
     }
@@ -306,5 +317,8 @@ public partial class EventSequenceRunner : Node
             _dialogicBridge.TimelineFinished -= OnTimelineFinished;
             _dialogicBridge.ChoiceIdSelected -= OnChoiceIdSelected;
         }
+
+        if (Instance == this)
+            Instance = null;
     }
 }
