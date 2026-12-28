@@ -24,7 +24,7 @@ public partial class WorldManager : Node
         _levelRoot = levelRoot;
     }
 
-    public void ChangeScene(string scenePath, string spawnId = "", Vector2? position = null)
+    public void ChangeScene(string scenePath, bool startingGame = false, string spawnId = "", Vector2? position = null)
     {
         if (string.IsNullOrWhiteSpace(scenePath))
         {
@@ -35,10 +35,21 @@ public partial class WorldManager : Node
         TargetSpawnId = spawnId ?? string.Empty;
         TargetPosition = position;
 
-        CallDeferred(nameof(LoadScene), scenePath);
+        _ = ScreenTransition.Fade(() => LoadScene(scenePath, startingGame));
+        
     }
 
-    private void LoadScene(string scenePath)
+    public void ChangeSceneFromDialogic(string scenePath)
+    {
+        CallDeferred(nameof(BeginDialogicSceneChange), scenePath);
+    }
+
+    private void BeginDialogicSceneChange(string scenePath)
+    {
+        ChangeScene(scenePath);
+    }
+
+    private void LoadScene(string scenePath, bool startingGame)
     {
         PackedScene _currentScenePacked;
         if (_levelRoot == null)
@@ -88,6 +99,8 @@ public partial class WorldManager : Node
         CurrentScene = scene;
 
         GameManager.Instance.SetMode(scene.Mode);
+
+        EventManager.Instance?.RefreshEventAvailability();
 
         string spawnId = TargetSpawnId;
         Vector2? position = TargetPosition;

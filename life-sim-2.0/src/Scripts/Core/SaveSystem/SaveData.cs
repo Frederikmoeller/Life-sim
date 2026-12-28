@@ -12,6 +12,7 @@ public class SaveData
     public InventoryData Inventory { get; set; } = new();
     public StatsData Stats { get; set; } = new();
     public List<NPCData> NPCs { get; set; } = new();
+    public EventProgressData Events { get; set; } = new();
 }
 
 public class PlayerData
@@ -68,4 +69,16 @@ public class NPCData
     public float Corruption { get; set; }
     public List<string> CompletedConversations { get; set; } = new();
     public List<string> StoryFlags { get; set; } = new();
+}
+
+public class EventProgressData
+{
+    public Dictionary<string, EventStateData> Events { get; set; } = new();
+}
+
+public class EventStateData
+{
+    public EventLifecycleState State { get; set; } = EventLifecycleState.Unavailable;
+
+    public string SelectedOutcomeId { get; set; } = "";
 }

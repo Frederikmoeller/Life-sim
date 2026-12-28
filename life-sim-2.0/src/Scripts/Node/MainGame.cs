@@ -12,6 +12,7 @@ public partial class MainGame : Node
     {
         WorldManager.Instance.SetSceneRoots(World, LevelRoot);
         UIManager.Instance.SetRoots(HudRoot, PauseRoot, TransitionRoot, DebugRoot);
+        ScreenTransition.Initialize(TransitionRoot);
         UIManager.Instance.ShowMainMenu();
     }
 }

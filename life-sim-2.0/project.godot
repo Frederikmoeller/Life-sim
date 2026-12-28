@@ -53,7 +53,7 @@ layout/style_list=["res://Assets/Theme/DialogueTheme.tres"]
 layout/default_style="res://Assets/Theme/DialogueTheme.tres"
 variables={
 "Characters": {
-"Sister": ""
+"Sister": "Aiko"
 },
 "Corruption": 0.0
 }
@@ -90,6 +90,8 @@ audio/channel_defaults={
 }
 }
 glossary/glossary_files=[]
+text/autocolor_names=true
+text/split_at_new_lines_as=0
 
 [display]
 
@@ -444,4 +446,3 @@ rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/decals/filter=0
-2d/snap/snap_2d_transforms_to_pixel=true

@@ -361,10 +361,7 @@ range_z_max = 4
 [node name="EventTrigger" parent="Events" unique_id=1789567732 instance=ExtResource("7_xyhn6")]
 position = Vector2(176, 138)
 EventToStart = ExtResource("8_7a3wr")
-LocationId = "Kitchen"
 
 [node name="EventTrigger2" parent="Events" unique_id=1577285344 instance=ExtResource("7_xyhn6")]
 position = Vector2(136, 236)
-Mode = 1
 EventToStart = ExtResource("8_7a3wr")
-LocationId = "Kitchen"

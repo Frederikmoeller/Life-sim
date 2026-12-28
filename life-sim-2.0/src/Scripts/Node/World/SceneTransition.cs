@@ -49,6 +49,6 @@ public partial class SceneTransition : Area2D, IInteractable, IInteractionPrompt
         if (TriggersSleep)
             TimeManager.Instance.Sleep();
 
-		WorldManager.Instance.ChangeScene(TargetScenePath, TargetSpawnPoint);
+		WorldManager.Instance.ChangeScene(TargetScenePath, false, TargetSpawnPoint);
     }
 }

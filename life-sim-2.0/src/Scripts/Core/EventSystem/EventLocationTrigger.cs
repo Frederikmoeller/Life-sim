@@ -8,12 +8,8 @@ public enum EventLocationTriggerMode
 
 public partial class EventLocationTrigger : Area2D
 {
-    [Export] public EventLocationTriggerMode Mode { get; set; } = EventLocationTriggerMode.NotifyLocationReached;
     [Export] public EventDefinition EventToStart { get; set; }
-    [Export] public string LocationId { get; set; } = "";
-
     [Export] public bool OneShot { get; set; } = true;
-
     private bool _used;
 
     public override void _Ready()
@@ -23,43 +19,18 @@ public partial class EventLocationTrigger : Area2D
 
     private void OnBodyEntered(Node2D body)
     {
-        if (_used && body is not PlayerController)
+        if (body is not PlayerController || _used)
             return;
 
-        bool succeeded;
-
-        switch (Mode)
+        if (EventToStart == null)
         {
-            case EventLocationTriggerMode.StartEvent:
-                if (EventToStart == null)
-                {
-                    GD.PushWarning($"{Name}: StartEvent mode needs an EventToStart resource.");
-                    return;
-                }
-
-                succeeded = EventManager.Instance?.StartEvent(EventToStart) ?? false;
-                break;
-            
-            case EventLocationTriggerMode.NotifyLocationReached:
-                if (string.IsNullOrWhiteSpace(LocationId))
-                {
-                    GD.PushWarning($"{Name}: NotifyLocationReached mode needs a LocationId.");
-                    return;
-                }
-
-                EventSequenceRunner runner = EventSequenceRunner.Instance;
-                if (runner == null)
-                    return;
-                
-                runner.NotifyLocationReached(LocationId);
-                succeeded = true;
-                break;
-            
-            default:
-                return;
+            GD.PushWarning($"{Name}: EventToStart is not assigned.");
+            return;
         }
 
-        if (succeeded && OneShot)
+        bool started = EventManager.Instance?.StartEvent(EventToStart) ?? false;
+
+        if (started && OneShot)
             _used = true;
     }
 

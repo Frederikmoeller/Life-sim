@@ -1,4 +1,10 @@
 join Sister center
 join MainCharacter center
 Sister: Good morning big sis!
-MainCharacter: Good morning . Did you sleep well?
+MainCharacter: Good morning {Characters.Sister}. Did you sleep well?
+- Resist
+	do EventManager.CompleteEvent("Testing", "Resist")
+- Go to work
+	MainCharacter: Ill go to work.
+	do EventManager.CompleteEvent("Testing", "Give_in")
+	do WorldManager.ChangeSceneFromDialogic("res://src/Scenes/Levels/Sokoban.tscn")

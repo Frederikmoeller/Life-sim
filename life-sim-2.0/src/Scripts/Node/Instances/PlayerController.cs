@@ -21,6 +21,9 @@ public partial class PlayerController : CharacterBody2D
 
     private Vector2I _lastDirection = Vector2I.Zero;
 
+    private Node _dialogic;
+    private bool _movementLocked;
+
     public override void _Ready()
     {
         _animatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
@@ -33,6 +36,19 @@ public partial class PlayerController : CharacterBody2D
         {
             PlayerLight.Visible = false;
         }
+
+        _dialogic = GetNodeOrNull<Node>("/root/Dialogic");
+
+        if (_dialogic != null)
+        {
+            _dialogic.Connect("timeline_started", Callable.From(OnDialogicTimelineStarted));
+            _dialogic.Connect("timeline_ended", Callable.From(OnDialogicTimelineEnded));
+        }
+        else
+        {
+            GD.PushWarning("Dialogic autoload was not found; dialogue won't lock player movement.");
+        }
+
     }
 
 
@@ -63,6 +79,8 @@ public partial class PlayerController : CharacterBody2D
 
     public override void _Process(double delta)
     {
+        if (_movementLocked)
+            return;
 
         if (GameManager.Instance.CurrentMode != GameMode.Sokoban)
             return;
@@ -77,6 +95,12 @@ public partial class PlayerController : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
+        if (_movementLocked)
+        {
+            Velocity = Vector2.Zero;
+            Animate(_lastDirection, false);
+            return;
+        }
         if(GameManager.Instance.CurrentMode == GameMode.Exploration)
         {
             HandleExplorationMovement();
@@ -234,4 +258,29 @@ public partial class PlayerController : CharacterBody2D
         MinigameManager.Instance.CheckCompletion();
     }
 
+    private void OnDialogicTimelineStarted()
+    {
+        _movementLocked = true;
+        Velocity = Vector2.Zero;
+    }
+
+    private void OnDialogicTimelineEnded()
+    {
+        _movementLocked = false;
+    }
+
+    public override void _ExitTree()
+    {
+        if (_dialogic != null && IsInstanceValid(_dialogic))
+        {
+            Callable startedCallback = Callable.From(OnDialogicTimelineStarted);
+            Callable endedCallback = Callable.From(OnDialogicTimelineEnded);
+
+            if (_dialogic.IsConnected("timeline_started", startedCallback))
+                _dialogic.Disconnect("timeline_started", startedCallback);
+
+            if (_dialogic.IsConnected("timeline_ended", endedCallback))
+                _dialogic.Disconnect("timeline_ended", endedCallback);
+        }
+    }
 }

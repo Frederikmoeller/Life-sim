@@ -117,6 +117,33 @@ public partial class NPCManager : Node
         }
     }
 
+    public bool ApplyCorruptionChange(string npcId, float amount)
+    {
+        if (string.IsNullOrWhiteSpace(npcId) || !_states.TryGetValue(npcId, out NPCRuntimeState state))
+        {
+            GD.PushWarning($"Cannot change corruption: unknown NPC '{npcId}'.");
+            return false;
+        }
+
+        if (float.IsNaN(amount) || float.IsInfinity(amount))
+            return false;
+
+        state.Corruption = Mathf.Clamp(state.Corruption + amount, 0f, 100f);
+        return true;
+    }
+
+    public bool ApplyRelationshipChange(string npcId, int amount)
+    {
+        if (string.IsNullOrWhiteSpace(npcId) || !_states.TryGetValue(npcId, out NPCRuntimeState state))
+        {
+            GD.PushWarning($"Cannot change relationship: unknown NPC '{npcId}'.");
+            return false;
+        }
+
+        state.RelationshipValue += amount;
+        return true;
+    }
+
     private void ConnectToTimeManager()
     {
         if (TimeManager.Instance == null)
@@ -146,6 +173,9 @@ public partial class NPCManager : Node
     private void RefreshActorsForScene(GameScene scene)
     {
         Node container = scene.GetNodeOrNull<Node>(scene.NPCContainerPath);
+
+        if (GameManager.Instance.CurrentMode == GameMode.Sokoban)
+            return;
 
         if (container == null)
         {

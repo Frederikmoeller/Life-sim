@@ -18,8 +18,7 @@ public partial class SaveCoordinator : Node
             if (WorldManager.Instance?.CurrentScene == null)
                 return false;
 
-            PlayerController player =
-                PlayerManager.Instance?.CurrentPlayer;
+            PlayerController player = PlayerManager.Instance?.CurrentPlayer;
 
             return player != null && IsInstanceValid(player);
         }
@@ -52,7 +51,8 @@ public partial class SaveCoordinator : Node
             Player = player.GetSaveData(),
             World = WorldStateManager.Instance?.GetSaveData() ?? new WorldData(),
             Inventory = InventoryManager.Instance?.GetSaveData() ?? new InventoryData(),
-            NPCs = NPCManager.Instance?.CaptureState() ?? new List<NPCData>()
+            NPCs = NPCManager.Instance?.CaptureState() ?? new List<NPCData>(),
+            Events = EventManager.Instance?.GetSaveData() ?? new EventProgressData()
         };
 
         SaveManager.Instance.SaveGame(data, slot);
@@ -92,6 +92,7 @@ public partial class SaveCoordinator : Node
                 playerData.PositionY
             )
         );
+        EventManager.Instance?.Load(data.Events);
     }
 
     private void OnMorningStarted(int day)

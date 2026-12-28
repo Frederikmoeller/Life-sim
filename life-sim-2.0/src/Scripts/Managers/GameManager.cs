@@ -19,15 +19,15 @@ public partial class GameManager : Node
         Instance = this;
         ProcessMode = ProcessModeEnum.Always;
 
-        InventoryManager.Instance.AddItem("EggVibrator");
-        InventoryManager.Instance.Equip("EggVibrator");
+        //InventoryManager.Instance.AddItem("EggVibrator");
+        //InventoryManager.Instance.Equip("EggVibrator");
 
-        StatManager.Instance.ApplyStimulus(10f, "debug_test");
+        //StatManager.Instance.ApplyStimulus(10f, "debug_test");
     }
 
     public void StartGame()
     {
-        WorldManager.Instance.ChangeScene("res://src/Scenes/Levels/players_room.tscn");
+        WorldManager.Instance.ChangeScene("res://src/Scenes/Levels/players_room.tscn", true);
     }
 
     public void SetMode(GameMode mode)
